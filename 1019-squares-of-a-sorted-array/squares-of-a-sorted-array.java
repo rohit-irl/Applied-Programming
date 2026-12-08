@@ -6,17 +6,16 @@ class Solution {
         int res[] = new int[n];
         int k = n - 1;
         while(left <= right){
-            int left2 = nums[left] * nums[left];
-            int right2 = nums[right] * nums[right];
-            if(left2 > right2){
-                res[k] = left2;
+            int leftsq = nums[left] * nums[left];
+            int rightsq = nums[right] * nums[right];
+            if(leftsq > rightsq){
+                res[k] = leftsq;
                 left++;
-                k--;
             }else{
-                res[k] = right2;
+                res[k] = rightsq;
                 right--;
-                k--;
             }
+            k--;
         }
         return res;
     }
