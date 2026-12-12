@@ -1,14 +1,14 @@
 class Solution {
     public int firstUniqChar(String s) {
-        HashMap<Character, Integer> map = new HashMap<>();
-        for(int i = 0; i < s.length(); i++){
+        HashMap<Character, Integer> f = new HashMap<>();
+        int n = s.length();
+        for(int i = 0; i < n; i++){
             char ch = s.charAt(i);
-            map.put(ch, map.getOrDefault(ch, 0) + 1);
+            f.put(ch, f.getOrDefault(ch, 0) + 1);
         }
-        for(int j = 0; j < s.length(); j++){
-            char ch = s.charAt(j);
-            if(map.get(ch) == 1){
-                return j;
+        for(int i = 0; i < n; i++){
+            if(f.get(s.charAt(i)) == 1){
+                return i;
             }
         }
         return -1;
