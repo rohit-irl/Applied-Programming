@@ -1,16 +1,14 @@
 class Solution {
     public int longestPalindrome(String s) {
-        HashMap<Character, Integer> map = new HashMap<>();
+        HashMap<Character, Integer> f = new HashMap<>();
         for(int i = 0; i < s.length(); i++){
             char ch = s.charAt(i);
-            map.put(ch, map.getOrDefault(ch, 0) +1);
+            f.put(ch, f.getOrDefault(ch, 0) + 1);
         }
-        int res = 0;
         boolean odd = false;
-        Object[] keys = map.keySet().toArray();
-        for(int j = 0; j < map.size(); j++){
-            char ch = (char) keys[j];
-            int val = map.get(ch);
+        int res = 0;
+        for(char ch : f.keySet()){
+            int val = f.get(ch);
             if(val % 2 == 0){
                 res = res + val;
             }else{
@@ -19,7 +17,7 @@ class Solution {
             }
         }
         if(odd == true){
-            res++;
+            return res + 1;
         }
         return res;
     }
