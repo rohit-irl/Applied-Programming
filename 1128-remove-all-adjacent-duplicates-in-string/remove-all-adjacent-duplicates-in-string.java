@@ -1,13 +1,21 @@
 class Solution {
     public String removeDuplicates(String s) {
-        StringBuilder dabba = new StringBuilder();
-        for(char c : s.toCharArray()){
-            if(dabba.length() > 0 && dabba.charAt(dabba.length()-1) == c){
-                dabba.deleteCharAt(dabba.length()-1);
-            } else {
-                dabba.append(c);
+        Stack<Character> st = new Stack<>();
+        for(int i = 0; i < s.length(); i++){
+            if(st.isEmpty()){
+                st.push(s.charAt(i));
+                continue;
+            }else if(st.peek() == s.charAt(i)){
+                st.pop();
+                continue;
+            }else{
+                st.push(s.charAt(i));
             }
         }
-        return dabba.toString();
+        StringBuilder res = new StringBuilder();
+        while(!st.isEmpty()){
+            res.append(st.pop());
+        }
+        return res.reverse().toString();
     }
 }
