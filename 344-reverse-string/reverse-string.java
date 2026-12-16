@@ -1,13 +1,11 @@
 class Solution {
     public void reverseString(char[] s) {
-        int left = 0;
-        int right = s.length - 1;
-        while(left < right){
-            s[left] ^= s[right];
-            s[right] ^= s[left];
-            s[left] ^= s[right];
-            left++;
-            right--;
+        Stack<Character> st = new Stack<>();
+        for(int i = 0; i < s.length; i++){
+            st.push(s[i]);
+        }
+        for(int i = 0; i < s.length; i++){
+            s[i] = st.pop();
         }
     }
 }
