@@ -1,20 +1,30 @@
 class Solution {
     public String removeDuplicates(String s, int k) {
-        StringBuilder sb = new StringBuilder();
-        int[] count = new int[s.length()];
-        for(int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            sb.append(c);
-            int idx = sb.length() - 1;
-            if(idx > 0 && sb.charAt(idx) == sb.charAt(idx - 1)) {
-                count[idx] = count[idx - 1] + 1;
-            } else {
-                count[idx] = 1;
+        int n = s.length();
+        Stack<int[]> st = new Stack<>();
+        for(int i = 0; i < n; i++){
+            char ch = s.charAt(i);
+            if(st.isEmpty()){
+                st.push(new int[]{ch, 1});
+                continue;
             }
-            if(count[idx] == k) {
-                sb.delete(sb.length() - k, sb.length());
+            if(st.peek()[0] != ch){
+                st.push(new int[]{ch, 1});
+                continue;
+            }
+            if(st.peek()[1] < k - 1){
+                st.peek()[1]++;
+            }else{
+                st.pop();
             }
         }
-        return sb.toString();
+        StringBuilder res = new StringBuilder();
+        while(!st.isEmpty()){
+            int[] p = st.pop();
+            while(p[1]-- > 0){
+                res.append((char) p[0]);
+            }
+        }
+        return res.reverse().toString();
     }
 }
